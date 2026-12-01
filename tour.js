@@ -1285,6 +1285,18 @@ function updateUserLocationMarker(map, key, latlng) {
 // ---- Afgelegd deel van de huidige etappe, op basis van je echte GPS-positie ----
 const LEG_PROGRESS_MIN_ACCURACY = 30; // meter — slechtere metingen negeren
 
+// Dezelfde nauwkeurigheidsgrens als hierboven, maar dan vóór de locatiestip zelf
+// verplaatst wordt — niet alleen vóór de voortgangskleuring. Zonder deze check
+// liet één enkele slechte meting (vaak in een smal straatje met hoge gevels,
+// door reflecties) je stip even tientallen meters van de route af springen en
+// bij de eerstvolgende goede meting weer terug — de voortgang zelf raakte daar
+// niet door in de war (die heeft deze check al), maar het oogde als een glitch.
+// Ontbreekt "accuracy" (sommige apparaten geven 'm niet door), dan accepteren
+// we de meting gewoon — beter een stip die ergens staat dan nooit een stip.
+function isAccuracyGoodEnough(accuracy) {
+  return !(typeof accuracy === "number" && accuracy > LEG_PROGRESS_MIN_ACCURACY);
+}
+
 // Begint met een schone lei — bij het kiezen van een route aan het begin van een
 // tour, en bij volledig herstarten (niet bij "Ga verder met de volledige route",
 // dat is een vervolg, geen nieuwe tour — zie updateMapProgress() voor hoe de
@@ -1300,7 +1312,7 @@ function resetLegProgress() {
 // als er geen "huidige etappe" bekend is, de meting te onnauwkeurig is, je te
 // ver van de route af bent (±40 m), of de voortgang er niet écht door vooruitgaat.
 function updateLegProgress(gpsLatLng, accuracy) {
-  if (typeof accuracy === "number" && accuracy > LEG_PROGRESS_MIN_ACCURACY) return;
+  if (!isAccuracyGoodEnough(accuracy)) return;
   if (!currentLegCoordsForProgress || !currentLegCumForProgress) return;
   const prior = state.currentLegProgress || 0;
   const match = matchProgressOnLeg(currentLegCoordsForProgress, currentLegCumForProgress, gpsLatLng);
@@ -1320,15 +1332,21 @@ function startLocationTracking() {
   if (!navigator.geolocation || geoWatchId !== null) return;
   geoWatchId = navigator.geolocation.watchPosition(
     (pos) => {
-      lastKnownLatLng = [pos.coords.latitude, pos.coords.longitude];
-      updateUserLocationMarker(leafletMap, "main", lastKnownLatLng);
-      updateUserLocationMarker(hintMap, "hint", lastKnownLatLng);
-      updateUserLocationMarker(revealMap, "reveal", lastKnownLatLng);
-      updateLegProgress(lastKnownLatLng, pos.coords.accuracy);
-      // Een nieuwe locatie (bv. de allereerste fix, die er bij het openen van de
-      // kaart nog niet was) mag de kaart opnieuw op "jou + volgende stop" zetten —
-      // maar alleen als de speler zelf nog niet aan de kaart heeft gezeten.
-      if (state.phase === "map") applyAutoMapView();
+      // Eén enkele onnauwkeurige meting (vaak in een smal straatje met hoge
+      // gevels, door reflecties) mag je stip niet laten springen — zie
+      // isAccuracyGoodEnough() hierboven. lastKnownLatLng blijft dan gewoon op
+      // de vorige (betere) positie staan totdat de volgende meting wel goed genoeg is.
+      if (isAccuracyGoodEnough(pos.coords.accuracy)) {
+        lastKnownLatLng = [pos.coords.latitude, pos.coords.longitude];
+        updateUserLocationMarker(leafletMap, "main", lastKnownLatLng);
+        updateUserLocationMarker(hintMap, "hint", lastKnownLatLng);
+        updateUserLocationMarker(revealMap, "reveal", lastKnownLatLng);
+        updateLegProgress(lastKnownLatLng, pos.coords.accuracy);
+        // Een nieuwe locatie (bv. de allereerste fix, die er bij het openen van de
+        // kaart nog niet was) mag de kaart opnieuw op "jou + volgende stop" zetten —
+        // maar alleen als de speler zelf nog niet aan de kaart heeft gezeten.
+        if (state.phase === "map") applyAutoMapView();
+      }
       updateEnableLocationButton();
     },
     (err) => {
@@ -1407,12 +1425,17 @@ async function requestLocationAccess() {
 
   navigator.geolocation.getCurrentPosition(
     (pos) => {
-      lastKnownLatLng = [pos.coords.latitude, pos.coords.longitude];
-      updateUserLocationMarker(leafletMap, "main", lastKnownLatLng);
-      updateUserLocationMarker(hintMap, "hint", lastKnownLatLng);
-      updateUserLocationMarker(revealMap, "reveal", lastKnownLatLng);
-      updateLegProgress(lastKnownLatLng, pos.coords.accuracy);
-      if (state.phase === "map") applyAutoMapView();
+      // Zie isAccuracyGoodEnough() hierboven — ook deze eerste, eenmalige fix
+      // mag je stip niet op een verkeerde plek zetten. Is-ie te onnauwkeurig,
+      // dan wacht de doorlopende watchPosition hieronder gewoon op een betere.
+      if (isAccuracyGoodEnough(pos.coords.accuracy)) {
+        lastKnownLatLng = [pos.coords.latitude, pos.coords.longitude];
+        updateUserLocationMarker(leafletMap, "main", lastKnownLatLng);
+        updateUserLocationMarker(hintMap, "hint", lastKnownLatLng);
+        updateUserLocationMarker(revealMap, "reveal", lastKnownLatLng);
+        updateLegProgress(lastKnownLatLng, pos.coords.accuracy);
+        if (state.phase === "map") applyAutoMapView();
+      }
       updateEnableLocationButton();
       startLocationTracking(); // vanaf hier ook weer doorlopend volgen
     },
