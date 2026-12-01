@@ -248,7 +248,12 @@ const ROUTE_COORDS = [
   // "Kinderhuisvest"- en "Magdalenastraat"-punt) dwongen de route onbedoeld om
   // langs de oever te blijven lopen i.p.v. over te steken — verwijderd.
   [52.3863, 4.6319],       // Kenaupark, westkant
-  [52.3841608, 4.6318116], // Lutherse Kerk — poort aan de Magdalenastraat (niet het hofje/de tuin zelf in)
+  // Lutherse Hofje — de vorige coördinaat (Magdalenastraat 16) stond op de
+  // verkeerde straat: het hofje (OSM-getagd "Luthers Hofje", historic=almshouses)
+  // is geadresseerd aan de Witte Herenstraat 16, en de poort zit ook aan die kant
+  // van de tuin (geverifieerd via Overpass: de smalle opening in de tuinmuur ligt
+  // op de hoek waar de tuin het dichtst bij de Witte Herenstraat komt).
+  [52.3839655, 4.631306],  // Lutherse Hofje — poort aan de Witte Herenstraat
   // Geen eigen opdracht — puur voor de looproute naar het Hofje van Oorschot:
   // via de Witte Herenstraat, de Zijlstraat, de Zoetestraat en de Krocht.
   [52.3834483, 4.6316727], // Witte Herenstraat
@@ -1072,7 +1077,7 @@ function splitAtDistance(legCoords, cum, targetDistM) {
 // hierboven), moet een al-gecachete looproute in de browser van een eerdere bezoeker
 // verdwijnen i.p.v. de oude (nu foute) route te blijven tonen. Simpelweg deze key
 // ophogen forceert dat voor alle varianten (volledige route, korte route, vervolg).
-const LEGS_CACHE_KEY = "haarlemTourRouteLegsCacheV11";
+const LEGS_CACHE_KEY = "haarlemTourRouteLegsCacheV12";
 
 function loadCachedLegsByKey(key, expectedCount) {
   try {
@@ -1114,21 +1119,27 @@ async function fetchSingleLeg(from, to) {
 
 // Sommige opeenvolgende stop-paren in een gefilterde route (bv. de korte route) geeft
 // OSRM een kortste-route die vrijwel exact de heenweg terugloopt, omdat dat nu eenmaal
-// de kortste verbinding is. Voor die specifieke gevallen forceren we een tussenpunt,
-// zodat de looproute een ander (nog steeds echt, over straten berekend) stuk gebruikt.
-// Sleutel: "<originalIndex-van>:<originalIndex-naar>".
+// de kortste verbinding is. Voor die specifieke gevallen forceren we een of meerdere
+// tussenpunten, zodat de looproute een ander (nog steeds echt, over straten berekend)
+// stuk gebruikt. Sleutel: "<originalIndex-van>:<originalIndex-naar>", waarde: een
+// array met 1 of meer [lat,lng]-tussenpunten, in loopvolgorde.
 const FORCED_ROUTE_VIA_POINTS = {
-  // Molen De Adriaan (bij de Catharijnebrug) -> Waalse Kerk: zonder dit tussenpunt
-  // loopt de korte route vrijwel exact terug via Koudenhorn/Valkestraat/'t Krom/
-  // Vrouwestraat/Bakenessergracht, hetzelfde stuk als de heenweg vanaf Teylers
-  // Museum. Met dit punt op Jansstraat loopt hij noordelijker, via Koudenhorn ->
-  // Zakstraat -> Jansstraat -> Begijnesteeg -> Begijnhof (±640m i.p.v. ±488m direct).
-  "5:9": [52.3835, 4.6385],
-  // Waalse Kerk -> Ten Boom Museum: zonder dit tussenpunt loopt de route via de smalle,
-  // onprettige Noorder Schoolsteeg. Met dit punt op de Grote Markt loopt hij via
-  // Lange Begijnestraat -> Riviervismarkt -> de Grote Markt -> Schoutensteeg
-  // (±429m i.p.v. ±350m direct).
-  "9:15": [52.3812, 4.6372]
+  // Molen De Adriaan (bij de Catharijnebrug) -> Waalse Kerk (korte route, stop 6):
+  // via de Kokstraat, de Bakenessergracht en de Korte Begijnestraat.
+  "5:9": [
+    [52.3832, 4.6417],   // Kokstraat
+    [52.3822, 4.6404],   // Bakenessergracht
+    [52.3820, 4.6397]    // Korte Begijnestraat
+  ],
+  // Waalse Kerk (korte route, stop 6) -> Ten Boom Museum: via het Begijnhof, de
+  // Donkere Begijnhof, de Ceciliasteeg, de Morinnesteeg en de Schoutensteeg.
+  "9:15": [
+    [52.3825917, 4.6388067], // Begijnhof
+    [52.3832022, 4.6385653], // Donkere Begijnhof
+    [52.3830708, 4.6370794], // Ceciliasteeg
+    [52.3826037, 4.6366993], // Morinnesteeg
+    [52.3823044, 4.6356603]  // Schoutensteeg
+  ]
 };
 
 // Haalt per etappe (start->stop1, stop1->stop2, ...) een echte wandelroute op die de
@@ -1225,10 +1236,10 @@ function buildDirectRouteContext() {
       }
       const fromStop = STOPS[i - 1];
       const toStop = STOPS[i];
-      const viaPoint = FORCED_ROUTE_VIA_POINTS[`${fromStop.originalIndex}:${toStop.originalIndex}`];
+      const viaPoints = FORCED_ROUTE_VIA_POINTS[`${fromStop.originalIndex}:${toStop.originalIndex}`];
       legs.push(
-        viaPoint
-          ? await fetchRouteBetween([allCoords[i], viaPoint, allCoords[i + 1]])
+        viaPoints
+          ? await fetchRouteBetween([allCoords[i], ...viaPoints, allCoords[i + 1]])
           : await fetchSingleLeg(allCoords[i], allCoords[i + 1])
       );
     }
