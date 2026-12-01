@@ -2187,7 +2187,7 @@ function updateFloatingNav() {
 
   if (!back && !forward) {
     floatingNav.classList.add("hidden");
-    document.body.classList.remove("has-floating-nav");
+    document.body.classList.remove("has-floating-nav", "floating-nav-flow");
     return;
   }
   floatingNav.classList.remove("hidden");
@@ -2195,6 +2195,27 @@ function updateFloatingNav() {
 
   btnFloatingBack.disabled = !back;
   btnFloatingForward.disabled = !forward || forward.disabled;
+  syncFloatingNavOverflow();
+}
+
+// Een kaart die (met de zwevende navigatie erbij opgeteld) hoger is dan het
+// scherm zou die navigatie altijd ergens onder laten verdwijnen — "fixed"
+// hangt immers vast aan het viewport, dus ook bij scroll 0 al, en scrollen
+// verandert daar niks aan. Zet 'm in dat geval gewoon in de normale
+// paginastroom (zie .floating-nav-flow in tour.css), vlak na de kaart.
+// Wordt ook na elke dynamische hoogteverandering buiten render() om
+// opnieuw aangeroepen (bv. een feedback-foutmelding die verschijnt).
+function syncFloatingNavOverflow() {
+  requestAnimationFrame(() => {
+    // Meet eerst met de navigatie weer "fixed" (geen eigen bijdrage aan
+    // scrollHeight) — anders telt een vorige in-flow-plaatsing van de
+    // navigatie zelf mee in deze meting, en blijft "floating-nav-flow" op
+    // een kort scherm (bv. terug van het review-scherm naar een gewone
+    // opdracht) ten onrechte aanstaan, puur door haar eigen hoogte.
+    document.body.classList.remove("floating-nav-flow");
+    const overflows = document.documentElement.scrollHeight > window.innerHeight;
+    document.body.classList.toggle("floating-nav-flow", overflows);
+  });
 }
 
 btnFloatingBack.addEventListener("click", () => {
@@ -2593,6 +2614,7 @@ btnSubmitScore.addEventListener("click", async () => {
     leaderboardSubmitStatus.textContent = t("leaderboardNameRequired");
     leaderboardSubmitStatus.className = "photo-status mismatch";
     leaderboardSubmitStatus.classList.remove("hidden");
+    syncFloatingNavOverflow();
     return;
   }
   btnSubmitScore.disabled = true;
@@ -2612,6 +2634,7 @@ btnSubmitScore.addEventListener("click", async () => {
     leaderboardSubmitStatus.className = "photo-status mismatch";
     btnSubmitScore.disabled = false;
   }
+  syncFloatingNavOverflow();
 });
 
 // Feedback is bewust niet openbaar leesbaar (geen select-policy op de tabel) —
@@ -2636,6 +2659,7 @@ btnSubmitFeedback.addEventListener("click", async () => {
     feedbackStatus.textContent = t("feedbackEmpty");
     feedbackStatus.className = "photo-status mismatch";
     feedbackStatus.classList.remove("hidden");
+    syncFloatingNavOverflow();
     return;
   }
   btnSubmitFeedback.disabled = true;
@@ -2654,6 +2678,7 @@ btnSubmitFeedback.addEventListener("click", async () => {
     feedbackStatus.className = "photo-status mismatch";
     btnSubmitFeedback.disabled = false;
   }
+  syncFloatingNavOverflow();
 });
 
 function acceptPhoto(dataUrl) {

@@ -95,7 +95,6 @@ body.no-scroll {
 /* Layout */
 .tour-main {
   display: flex;
-  align-items: center;
   justify-content: center;
   padding: 60px 20px;
   min-height: calc(100vh - 64px);
@@ -111,6 +110,15 @@ body.has-floating-nav .tour-main {
   width: 100%;
   display: flex;
   justify-content: center;
+  /* Verticaal centreren via auto-marges op het scherm zelf i.p.v. align-items
+     op .tour-main: auto-marges zakken vanzelf terug naar 0 zodra de kaart
+     hoger is dan de beschikbare ruimte, dus een lange kaart (bv. het fooi/
+     review-scherm) schuift dan nooit half omhoog uit beeld — hij begint
+     gewoon bovenaan en de pagina scrollt. De onderste padding van .tour-main
+     (hieronder, voor de zwevende navigatie) blijft zo altijd echte, vrije
+     ruimte ná de kaart in plaats van ruimte waar een gecentreerde kaart
+     overheen schuift. */
+  margin: auto 0;
 }
 
 .tour-screen.hidden {
@@ -1607,6 +1615,22 @@ a.btn-secondary {
   gap: 28px;
   z-index: 50;
   pointer-events: none;
+}
+
+/* "fixed" blijft hangen op een vaste plek in het viewport, dus bij een kaart
+   die al bij scroll 0 hoger is dan de ruimte daarboven (bv. het fooi/review-
+   scherm met de feedback-foutmelding erbij), schuift een knop er gewoon onder
+   — scrollen helpt dan niks, want de navigatie scrollt gewoon mee. tour.js
+   zet deze klasse op body zodra dat zich voordoet: de navigatie wordt dan
+   een heel gewoon in-flow element, vlak na de kaart (in de ruimte die
+   .tour-main er toch al onderaan voor vrijhoudt), dus nooit meer overlappend.
+   pointer-events blijft "auto" nodig (de fixed-variant hierboven zet 'm op
+   none om klikken op de kaart ernaast niet te blokkeren; in-flow is dat niet
+   relevant). */
+body.floating-nav-flow .floating-nav {
+  position: static;
+  margin: 8px 0 40px;
+  pointer-events: auto;
 }
 
 .floating-nav.hidden {
