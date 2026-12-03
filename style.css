@@ -116,14 +116,39 @@ h1, h2, h3, .logo {
 
 /* Hero */
 .hero {
-  background:
-    linear-gradient(160deg, rgba(58, 26, 15, 0.82) 0%, rgba(122, 58, 31, 0.72) 55%, rgba(58, 26, 15, 0.85) 100%),
-    url('photos/hero-drone-haarlem.jpg');
-  background-size: cover;
-  background-position: center;
+  position: relative;
+  /* Valt terug op de posterframe (ook het <video>-element z'n eigen poster)
+     zolang het filmpje nog niet geladen is, en voor browsers/standen
+     (bv. data saver) die autoplay-video gewoon niet tonen. */
+  background: var(--ink) url('photos/hero-banner-poster.jpg') center / cover;
   min-height: 90vh;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* Dezelfde donkere gradient als voorheen rechtstreeks op de achtergrondfoto
+   stond — nu een losse laag bovenop het filmpje, voor voldoende contrast
+   met de witte/goudkleurige tekst erboven. */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(160deg, rgba(58, 26, 15, 0.82) 0%, rgba(122, 58, 31, 0.72) 55%, rgba(58, 26, 15, 0.85) 100%);
+}
+
+.navbar, .hero-content {
+  position: relative;
+  z-index: 2;
 }
 
 .hero-content {
