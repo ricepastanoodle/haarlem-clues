@@ -9,6 +9,11 @@
   --ink: #241a15;     /* Inkt — tekst, donkere vlakken */
   --ink-soft: #4e3f33;
   --gold: #d1a349;    /* Goud — sluitsteen, gevonden clues, op donker */
+  /* Enige semantische (niet-merk) kleur in het systeem: puntenwinst in het
+     "Voorbeeld"-kaartje. Puur brick/brick-dark zou winst en verlies niet
+     genoeg laten verschillen, en goud oogt juist op donkere vlakken goed maar
+     haalt op het crème-donker kaartje geen leesbaar contrast. */
+  --points-gain: #3d6b3d;
 }
 
 body {
@@ -320,6 +325,10 @@ h1, h2, h3, .logo {
 /* Hoogtepunten */
 .stops { background: var(--cream-dark); }
 
+/* Standaard --brick haalt op dit donkerdere crème-vlak geen 4.5:1 meer —
+   hier dus de donkerdere variant voor voldoende contrast. */
+.stops .eyebrow { color: var(--brick-dark); }
+
 /* Hoogtepunten-carousel: één filmpje tegelijk, met titel erboven. Speelt
    automatisch af en schakelt door naar het volgende zodra het filmpje
    afgelopen is (zie het script onderaan index.html); ook te bedienen met de
@@ -478,7 +487,7 @@ h1, h2, h3, .logo {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-size: 0.72rem;
-  color: var(--brick);
+  color: var(--brick-dark);
   font-weight: 500;
   margin-bottom: 18px;
 }
@@ -499,13 +508,13 @@ h1, h2, h3, .logo {
 .points-plus {
   font-family: 'Instrument Serif', serif;
   font-weight: 700;
-  color: #3d6b3d;
+  color: var(--points-gain);
 }
 
 .points-minus {
   font-family: 'Instrument Serif', serif;
   font-weight: 700;
-  color: var(--brick);
+  color: var(--brick-dark);
 }
 
 /* CTA */
@@ -521,7 +530,7 @@ h1, h2, h3, .logo {
 .cta-box p {
   max-width: 480px;
   margin: 0 auto 36px;
-  color: #ece2d0;
+  color: var(--cream);
 }
 
 /* About */
@@ -551,7 +560,7 @@ h1, h2, h3, .logo {
 .photo-credits {
   margin-top: 10px;
   font-size: 0.75rem;
-  color: #8a7a63;
+  color: #a89577;
   line-height: 1.7;
 }
 

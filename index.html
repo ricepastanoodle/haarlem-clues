@@ -28,7 +28,7 @@
 <!-- Analytics (Umami — privacyvriendelijk, geen cookiebanner nodig) -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="fadc39ba-d7ef-467a-b2f1-259b749d3144"></script>
 
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="i18n.js?v=17"></script>
@@ -78,27 +78,34 @@
   <section id="hoe-het-werkt" class="section tour-intro">
     <div class="container">
       <span class="eyebrow" data-i18n="eyebrowHoeHetWerkt">Hoe het werkt</span>
+      <h2 data-i18n="hhwTitle">Een speurtocht, geen rondleiding</h2>
+      <p class="section-sub" data-i18n="hhwSub">Geen gids, geen groep, geen vaste route-tijden. Jij bepaalt het tempo, de stad doet de rest.</p>
 
       <div class="steps">
         <div class="step">
           <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2 6-6 2 2-6z"/></svg></div>
           <h3 data-i18n="step1Title">Volg de hints</h3>
+          <p data-i18n="step1Text">Elke stop begint met een kleine, poëtische hint: geen adres, wel een raadsel.</p>
         </div>
         <div class="step">
           <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="4"/></svg></div>
           <h3 data-i18n="step2Title">Los de opdracht op</h3>
+          <p data-i18n="step2Text">Beantwoord een vraag of maak een foto ter plekke: een gratis, ingebouwde AI checkt 'm direct.</p>
         </div>
         <div class="step">
           <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.2.6-4.6 4.2 1.3 6.1L12 16.8 6.5 19.5l1.3-6.1L3.2 9.2l6.2-.6z"/></svg></div>
           <h3 data-i18n="step3Title">Verdien punten</h3>
+          <p data-i18n="step3Text">Elke opgeloste stop levert punten op. Kom je er niet uit, dan kosten een extra hint of het antwoord wat punten.</p>
         </div>
         <div class="step">
           <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-3a9 9 0 0 1 18 0v3"/><path d="M21 14a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2v2z"/><path d="M3 14a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2v2z"/></svg></div>
           <h3 data-i18n="step4Title">Audiotour</h3>
+          <p data-i18n="step4Text">Bij elke stop hoor je een kort audioverhaal over de plek, gewoon in je browser, geen extra app nodig.</p>
         </div>
         <div class="step">
           <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v4a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a3 3 0 0 0 3 3"/><path d="M17 6h3a3 3 0 0 1-3 3"/></svg></div>
           <h3 data-i18n="step5Title">Deel je score</h3>
+          <p data-i18n="step5Text">Aan het eind zie je hoe jij het deed op het scorebord, samen met andere deelnemers.</p>
         </div>
       </div>
     </div>
@@ -385,6 +392,26 @@ if ("serviceWorker" in navigator) {
   });
 }
 
+// Laat de banner pas zien zodra de hero (met daarin de primaire "Begin je
+// tour"-knop) is weggescrold — anders verschijnt hij meteen bovenop die knop,
+// precies op het moment dat iemand twijfelt of dit een app-installatie
+// vereist. Via een IntersectionObserver: zodra de hero niet meer in beeld is,
+// voeren we de callback één keer uit en koppelen we de observer meteen los.
+function whenHeroScrolledPast(callback) {
+  const hero = document.querySelector(".hero");
+  if (!hero || typeof IntersectionObserver === "undefined") {
+    callback();
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries[0].isIntersecting) {
+      observer.disconnect();
+      callback();
+    }
+  });
+  observer.observe(hero);
+}
+
 (function () {
   const banner = document.getElementById("installBanner");
   const btnInstall = document.getElementById("btnInstallApp");
@@ -402,7 +429,9 @@ if ("serviceWorker" in navigator) {
     try { dismissed = localStorage.getItem("installBannerDismissed") === "1"; } catch (err) {}
     if (dismissed) return;
     deferredPrompt = event;
-    banner.classList.remove("hidden");
+    whenHeroScrolledPast(() => {
+      if (deferredPrompt) banner.classList.remove("hidden");
+    });
   });
 
   btnInstall.addEventListener("click", async () => {
@@ -450,7 +479,7 @@ if ("serviceWorker" in navigator) {
   try { dismissed = localStorage.getItem("iosInstallBannerDismissed") === "1"; } catch (err) {}
   if (dismissed) return;
 
-  iosBanner.classList.remove("hidden");
+  whenHeroScrolledPast(() => iosBanner.classList.remove("hidden"));
 
   btnDismissIos.addEventListener("click", () => {
     iosBanner.classList.add("hidden");
