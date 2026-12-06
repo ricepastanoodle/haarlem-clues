@@ -1,0 +1,41 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-12-06T22:18:54.473Z",
+        "reason": "DESIGN.md explicitly commits to Instrument Serif as the display face (The Serif-Says-It-Once Rule) — intentional system choice, not drift"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "tour.html"
+        ],
+        "createdAt": "2026-12-06T22:23:14.721Z",
+        "reason": "photoPreview/revealPhoto <img> start empty by design — filled dynamically once the user captures a photo or reveals an answer (tour.js)"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "tour.html"
+        ],
+        "createdAt": "2026-12-06T22:23:24.435Z",
+        "reason": "the user's own live GPS position on the Leaflet map (tour.js:1266) — literal, domain-appropriate motion representing real location data, not a decorative fake-live indicator"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "tour.html"
+        ],
+        "createdAt": "2026-12-06T22:25:05.599Z",
+        "reason": "the .tour-kicker label functions as step/context wayfinding across the multi-screen tour flow (e.g. 'Stop 1 van 7', 'Route', 'Antwoord') — i.e. exactly the rule's own suggested breadcrumb alternative, not decorative hero chrome; kept consistent across all tour.html screens rather than removed piecemeal"
+      }
+    ]
+  }
+}

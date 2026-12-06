@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T23:00:00Z",
+  "title": "Design System: Haarlem Walk",
+  "extensions": {
+    "colorMeta": {
+      "burnt-brick": { "role": "primary", "displayName": "Verbrande Baksteen / Burnt Brick", "canonical": "#a0522d", "tonalRamp": ["#2e180d", "#4a2514", "#66331b", "#7a3a1f", "#a0522d", "#bc7249", "#d79c73", "#ecc6ab"] },
+      "paper-cream": { "role": "neutral", "displayName": "Papier Crème / Paper Cream", "canonical": "#f6f1e8", "tonalRamp": ["#241a15", "#4e3f33", "#786151", "#a3886f", "#cdb59a", "#e6d9c6", "#f6f1e8", "#fbf8f3"] },
+      "old-ink": { "role": "neutral", "displayName": "Inkt / Old Ink", "canonical": "#241a15", "tonalRamp": ["#140d0a", "#241a15", "#3a2b22", "#4e3f33", "#6b5a4b", "#8f7d6c", "#b8a695", "#e0d4c6"] },
+      "gilded-gold": { "role": "secondary", "displayName": "Verguld Goud / Gilded Gold", "canonical": "#d1a349", "tonalRamp": ["#4a3613", "#6e511c", "#916a27", "#b4863a", "#d1a349", "#deba70", "#ebd19c", "#f5e7cc"] },
+      "points-gain": { "role": "semantic", "displayName": "Puntenwinst / Points Gain", "canonical": "#3d6b3d", "tonalRamp": ["#0e170e", "#1c2e1c", "#2a452a", "#3d6b3d", "#5a9a5a", "#80b880", "#aed4ae", "#dcecdc"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display Serif", "purpose": "Hero H1, section H2s, card titles, points numerals — single moments of emphasis only, never running text." },
+      "label": { "displayName": "Label Mono", "purpose": "Uppercase, letter-spaced small print: eyebrows, nav links, hint labels, step labels." }
+    },
+    "shadows": [
+      { "name": "resting-card-lift", "value": "0 20px 50px rgba(43, 36, 28, 0.12)", "purpose": "Soft separation under the main tour card and the points-visual card." },
+      { "name": "floating-chrome", "value": "0 3px 10px rgba(43, 36, 28, 0.3)", "purpose": "Fixed/floating small elements: points badge, enable-location button, nav arrows." },
+      { "name": "modal-overlay", "value": "0 20px 60px rgba(0, 0, 0, 0.5)", "purpose": "Full-screen overlays, the one place true black is used instead of warm brown." }
+    ],
+    "breakpoints": [
+      { "name": "md", "value": "900px" },
+      { "name": "sm", "value": "768px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Gold-filled CTA button — hero 'Begin je tour', CTA section, install actions.",
+      "html": "<button class=\"ds-btn-primary\">Begin je tour</button>",
+      "css": ".ds-btn-primary { display: inline-block; background: var(--gold); color: var(--ink); padding: 16px 36px; border-radius: 4px; border: none; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 1rem; letter-spacing: 0.02em; cursor: pointer; transition: transform 0.2s, background 0.2s; } .ds-btn-primary:hover { background: #e5b95f; transform: translateY(-2px); } .ds-btn-primary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined low-emphasis action — used in info/review screens alongside a primary action.",
+      "html": "<button class=\"ds-btn-secondary\">Terug</button>",
+      "css": ".ds-btn-secondary { background: transparent; border: 1px solid var(--ink-soft); color: var(--ink-soft); padding: 14px 28px; border-radius: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 0.95rem; cursor: pointer; transition: background 0.2s, color 0.2s; } .ds-btn-secondary:hover { background: var(--ink-soft); color: var(--cream); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--brick); outline-offset: 2px; }"
+    },
+    {
+      "name": "Hint Box",
+      "kind": "custom",
+      "refersTo": "hint-box",
+      "description": "Dashed-border 'handwritten clue' card — the system's signature content pattern for poetic hints.",
+      "html": "<div class=\"ds-hint-box\"><span class=\"ds-hint-label\">Hint</span><p class=\"ds-hint-text\">Waar ooit de geur van gesmolten lood over het plein hing, staat nu een man van brons te wachten.</p><p class=\"ds-hint-tip\">Tip: kijk omhoog, niet omlaag.</p></div>",
+      "css": ".ds-hint-box { background: var(--cream-dark); border: 1px dashed var(--gold); border-radius: 8px; padding: 16px 18px; text-align: left; } .ds-hint-label { display: block; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.75rem; color: var(--brick); font-weight: 500; margin-bottom: 6px; font-family: 'IBM Plex Mono', monospace; } .ds-hint-text { font-family: 'Instrument Serif', serif; font-size: 1.05rem; font-style: italic; color: var(--ink); line-height: 1.4; margin: 0; } .ds-hint-tip { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; color: var(--ink-soft); margin: 10px 0 0; }"
+    },
+    {
+      "name": "Route Option Card",
+      "kind": "custom",
+      "refersTo": "route-option",
+      "description": "Solid gold-bordered selectable card used for the short-vs-full route choice.",
+      "html": "<button class=\"ds-route-option\"><span class=\"ds-route-title\">De korte route</span><span class=\"ds-route-desc\">9 stops, ± 1 uur</span><span class=\"ds-route-meta\">Start en eind op de Grote Markt</span></button>",
+      "css": ".ds-route-option { display: block; width: 100%; background: var(--cream-dark); border: 2px solid var(--gold); border-radius: 10px; padding: 20px 22px; text-align: left; cursor: pointer; font-family: inherit; color: inherit; transition: background 0.15s, transform 0.15s; } .ds-route-option:hover { background: #f0e0d0; transform: translateY(-1px); } .ds-route-title { display: block; font-family: 'Instrument Serif', serif; font-size: 1.3rem; color: var(--brick); margin-bottom: 4px; } .ds-route-desc { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; color: var(--ink-soft); } .ds-route-meta { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: var(--brick); margin-top: 8px; }"
+    },
+    {
+      "name": "Primary Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "The main tour-screen container — one task, one card, centered in the viewport.",
+      "html": "<div class=\"ds-card\"><span class=\"ds-card-kicker\">Stop 4 van 21</span><h1 class=\"ds-card-title\">Standbeeld Laurens Janszoon Coster</h1><p class=\"ds-card-text\">Los de opdracht op om verder te gaan.</p></div>",
+      "css": ".ds-card { background: var(--cream); border-radius: 12px; padding: 48px; max-width: 560px; width: 100%; text-align: center; box-shadow: 0 20px 50px rgba(43, 36, 28, 0.12); } .ds-card-kicker { display: inline-block; text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.8rem; color: var(--brick); font-weight: 500; margin-bottom: 14px; font-family: 'IBM Plex Mono', monospace; } .ds-card-title { font-family: 'Instrument Serif', serif; font-size: clamp(1.4rem, 5.5vw, 2rem); margin: 0 0 20px; } .ds-card-text { color: var(--ink-soft); margin: 0; font-family: 'IBM Plex Mono', monospace; }"
+    },
+    {
+      "name": "Points Badge",
+      "kind": "chip",
+      "refersTo": "points-label",
+      "description": "Fixed floating chip showing the live score during the tour — gold-bordered, always visible while scrolling.",
+      "html": "<div class=\"ds-points-badge\">240 punten</div>",
+      "css": ".ds-points-badge { display: inline-block; background: var(--cream); border: 2px solid var(--gold); border-radius: 20px; padding: 8px 16px; color: var(--brick); font-family: 'Instrument Serif', serif; font-size: 0.85rem; font-weight: 700; white-space: nowrap; box-shadow: 0 3px 10px rgba(43, 36, 28, 0.3); }"
+    },
+    {
+      "name": "Top Navigation",
+      "kind": "nav",
+      "refersTo": "navbar",
+      "description": "Dark ink navbar with cream links and a gold filled CTA — the homepage header pattern.",
+      "html": "<nav class=\"ds-navbar\"><span class=\"ds-logo\">Haarlem Walk</span><a href=\"#\" class=\"ds-nav-link\">Hoogtepunten</a><a href=\"#\" class=\"ds-nav-cta\">Start de tour</a></nav>",
+      "css": ".ds-navbar { display: flex; justify-content: space-between; align-items: center; padding: 24px 48px; background: var(--ink); } .ds-logo { font-family: 'Instrument Serif', serif; font-size: 1.4rem; color: var(--cream); } .ds-nav-link { color: var(--cream); text-decoration: none; font-size: 0.95rem; letter-spacing: 0.02em; margin-right: 24px; transition: opacity 0.2s; font-family: 'IBM Plex Mono', monospace; } .ds-nav-link:hover { opacity: 0.75; } .ds-nav-cta { background: var(--gold); padding: 10px 20px; border-radius: 4px; color: var(--ink); font-weight: 500; text-decoration: none; font-family: 'IBM Plex Mono', monospace; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "De Verweerde Gevelsteen",
+    "overview": "Haarlem Walk looks like a well-kept old travelogue, not a tech product: warm cream paper, ink-dark text, sienna brick as the structural accent, and gold as the one touch of polish on otherwise weathered, handmade materials — like the gilded lettering on an old gable stone. The pairing of an italic serif display face (Instrument Serif) with a workmanlike monospace body face (IBM Plex Mono) sets the tone directly: elegant storytelling on top, practical field-notebook functionality underneath. The system stays warm and tactile everywhere — never corporate-blue, never a playful children's-app palette, never sterile or clinical.\n\nDepth is used sparingly and functionally: surfaces are flat at rest, and a soft, warm-brown-tinted shadow (never pure black) only appears to lift something that is genuinely floating above the page — a hovering button, the fixed points badge, the install banner, a modal. This keeps the historical, paper-like quality intact instead of turning the UI into a stack of floating cards.",
+    "keyCharacteristics": [
+      "Cream-and-ink base with sienna brick as the only saturated color used broadly, and gold reserved for accents, state, and \"found/unlocked\" moments.",
+      "Instrument Serif for headlines and emphasis, IBM Plex Mono for everything functional.",
+      "Dashed gold borders mark \"handwritten note\" content (hints); solid gold borders mark structural chrome.",
+      "Flat-by-default; shadows are warm-brown and only earned by floating/overlay elements.",
+      "Generous rounding (8–14px) on cards and media, pill shapes for small floating chrome."
+    ],
+    "rules": [
+      { "name": "The Earned Gold Rule", "body": "Gold never appears as a default or passive color — it marks something active, unlocked, hovered, or worth celebrating. If an element is just \"there,\" it stays brick, ink, or cream.", "section": "colors" },
+      { "name": "The Serif-Says-It-Once Rule", "body": "Instrument Serif appears for titles and single moments of emphasis — never for running body text or UI chrome, which stays in the mono face.", "section": "typography" },
+      { "name": "The Flat-Until-Floating Rule", "body": "A shadow is a signal that something is physically off the page surface (fixed, floating, or an overlay) — not a default decoration on every card.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep gold reserved for active/earned/interactive states — don't let it become a default decoration.",
+      "Do use the dashed-gold-border hint-box treatment for any \"found clue\" or handwritten-feeling content; use solid gold borders for structural chrome instead.",
+      "Do keep shadows warm-brown-tinted and reserved for genuinely floating/fixed elements.",
+      "Do pair Instrument Serif only with single moments of emphasis and keep IBM Plex Mono for all running copy and UI chrome."
+    ],
+    "donts": [
+      "Don't introduce cool/neutral-gray shadows or cold blues/grays anywhere in the system.",
+      "Don't add shadows to cards or buttons at rest; depth is earned by floating, not by default.",
+      "Don't use Instrument Serif for body paragraphs, navigation, or buttons.",
+      "Don't sharpen corners below the established radius scale (4/8/12/14px) or introduce a boxy, hard-edged component."
+    ]
+  }
+}

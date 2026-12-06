@@ -27,3 +27,12 @@
 !audio/**
 !video/
 !video/**
+
+# Impeccable design-context bestanden (PRODUCT.md/DESIGN.md + hun config) —
+# wel gedeeld met teamgenoten; alleen de lokale/runtime staat erin niet.
+!PRODUCT.md
+!DESIGN.md
+!.impeccable/
+!.impeccable/**
+.impeccable/config.local.json
+.impeccable/hook.cache.json

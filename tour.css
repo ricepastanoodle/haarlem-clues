@@ -82,7 +82,7 @@ body.no-scroll {
   z-index: 55;
   background: var(--cream);
   border: 2px solid var(--gold);
-  border-radius: 20px;
+  border-radius: 999px;
   padding: 8px 16px;
   color: var(--brick);
   font-family: 'Instrument Serif', serif;
@@ -172,7 +172,7 @@ body.has-floating-nav .tour-main {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-size: 0.75rem;
-  color: var(--brick);
+  color: var(--brick-dark);
   margin-bottom: 6px;
   font-weight: 500;
 }
@@ -199,7 +199,7 @@ body.has-floating-nav .tour-main {
 }
 
 .hint-box.extra-hint .hint-label {
-  color: var(--gold);
+  color: var(--brick-dark);
 }
 
 /* Routekeuzescherm */
@@ -215,7 +215,7 @@ body.has-floating-nav .tour-main {
   width: 100%;
   background: var(--cream-dark);
   border: 2px solid var(--gold);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 20px 22px;
   text-align: left;
   cursor: pointer;
@@ -232,7 +232,7 @@ body.has-floating-nav .tour-main {
 .route-option-title {
   font-family: 'Instrument Serif', serif;
   font-size: 1.3rem;
-  color: var(--brick);
+  color: var(--brick-dark);
   margin-bottom: 4px;
 }
 
@@ -245,7 +245,7 @@ body.has-floating-nav .tour-main {
 .route-option-meta {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.78rem;
-  color: var(--brick);
+  color: var(--brick-dark);
   margin-top: 8px;
 }
 
@@ -366,6 +366,7 @@ body.has-floating-nav .tour-main {
 
 .btn-enable-location:hover {
   background: var(--gold);
+  color: var(--ink);
   transform: scale(1.03);
 }
 
@@ -463,7 +464,7 @@ body.has-floating-nav .tour-main {
   border-radius: 6px;
   border: 2px solid #fff;
   background: var(--gold);
-  color: #fff;
+  color: var(--ink);
   font-size: 1.2rem;
   cursor: pointer;
   display: flex;
@@ -511,7 +512,7 @@ body.has-floating-nav .tour-main {
 
 .map-rotate-btn.active {
   background: var(--gold);
-  color: #fff;
+  color: var(--ink);
 }
 
 #rotateNorthArrow {
@@ -543,6 +544,7 @@ body.has-floating-nav .tour-main {
 
 .btn-recenter:hover {
   background: var(--gold);
+  color: var(--ink);
   transform: scale(1.03);
 }
 
@@ -686,6 +688,7 @@ body.has-floating-nav .tour-main {
 
 .btn-help:hover {
   background: var(--cream-dark);
+  color: var(--brick-dark);
   transform: scale(1.06);
 }
 
@@ -922,7 +925,7 @@ body.has-floating-nav .tour-main {
   font-family: 'Instrument Serif', serif;
   font-size: 1.4rem;
   font-weight: 700;
-  color: var(--brick);
+  color: var(--brick-dark);
 }
 
 .finish-stat-label {
@@ -949,7 +952,7 @@ body.has-floating-nav .tour-main {
   background: var(--brick);
   color: var(--cream);
   padding: 8px 14px;
-  border-radius: 20px;
+  border-radius: 999px;
   font-size: 0.82rem;
   font-weight: 500;
   letter-spacing: 0.01em;
@@ -1028,7 +1031,7 @@ body.has-floating-nav .tour-main {
   background: transparent;
   border: 1px solid var(--gold);
   color: var(--ink-soft);
-  border-radius: 20px;
+  border-radius: 999px;
   padding: 6px 16px;
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
@@ -1185,7 +1188,7 @@ a.btn-secondary {
 .mini-mockup-card {
   background: var(--cream-dark);
   border: 2px solid var(--gold);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 20px;
   text-align: left;
 }
@@ -1195,7 +1198,7 @@ a.btn-secondary {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-size: 0.7rem;
-  color: var(--brick);
+  color: var(--brick-dark);
   margin-bottom: 8px;
   font-weight: 500;
 }
@@ -1453,7 +1456,7 @@ a.btn-secondary {
 }
 
 .demo-photo-credit {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--ink-soft);
   margin-top: -14px !important;
   margin-bottom: 24px !important;
