@@ -28,10 +28,10 @@
 <!-- Analytics (Umami — privacyvriendelijk, geen cookiebanner nodig) -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="fadc39ba-d7ef-467a-b2f1-259b749d3144"></script>
 
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="i18n.js?v=16"></script>
+<script src="i18n.js?v=17"></script>
 </head>
 <body>
 
@@ -110,66 +110,67 @@
       <h2 data-i18n="stopsTitle">21 stops door de binnenstad</h2>
       <p class="section-sub" data-i18n="stopsSub">Van een eeuwenoud standbeeld tot een molen die ooit afbrandde: een greep uit de route.</p>
 
-      <div class="stop-grid">
-        <div class="stop-card">
-          <div class="stop-photo"><img src="photos/home-coster.jpg" alt="Standbeeld Laurens Janszoon Coster" loading="lazy" style="object-position: center 18%;"></div>
-          <div class="stop-card-body">
-            <span class="stop-index">1</span>
-            <h3 data-i18n="card1Title">Standbeeld Laurens Janszoon Coster</h3>
-            <p data-i18n="card1Text">Een bronzen Haarlemmer die, volgens de legende, de boekdrukkunst uitvond, nog vóór Gutenberg.</p>
+      <div class="highlight-carousel" id="highlightCarousel">
+        <div class="highlight-track" id="highlightTrack">
+          <div class="highlight-slide">
+            <h3 class="highlight-title" data-i18n="card1Title">Standbeeld Laurens Janszoon Coster</h3>
+            <div class="highlight-video-wrap">
+              <video class="highlight-video" muted playsinline preload="metadata" poster="photos/highlights/coster-poster.jpg">
+                <source src="video/highlights/coster.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <div class="highlight-slide">
+            <h3 class="highlight-title" data-i18n="card3Title">Teylers Museum</h3>
+            <div class="highlight-video-wrap">
+              <video class="highlight-video" muted playsinline preload="metadata" poster="photos/highlights/teylers-poster.jpg">
+                <source src="video/highlights/teylers.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <div class="highlight-slide">
+            <h3 class="highlight-title" data-i18n="card5Title">Amsterdamse Poort</h3>
+            <div class="highlight-video-wrap">
+              <video class="highlight-video" muted playsinline preload="metadata" poster="photos/highlights/poort-poster.jpg">
+                <source src="video/highlights/poort.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <div class="highlight-slide">
+            <h3 class="highlight-title" data-i18n="card6Title">Frans Hals Museum</h3>
+            <div class="highlight-video-wrap">
+              <video class="highlight-video" muted playsinline preload="metadata" poster="photos/highlights/franshals-poster.jpg">
+                <source src="video/highlights/franshals.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <div class="highlight-slide">
+            <h3 class="highlight-title" data-i18n="card7Title">Stadhuis Haarlem</h3>
+            <div class="highlight-video-wrap">
+              <video class="highlight-video" muted playsinline preload="metadata" poster="photos/highlights/stadhuis-poster.jpg">
+                <source src="video/highlights/stadhuis.mp4" type="video/mp4">
+              </video>
+            </div>
           </div>
         </div>
-        <div class="stop-card">
-          <div class="stop-photo"><img src="photos/home-bavokerk.jpg" alt="De Sint-Bavokerk (Grote Kerk)" loading="lazy" style="object-position: center 20%;"></div>
-          <div class="stop-card-body">
-            <span class="stop-index">2</span>
-            <h3 data-i18n="card2Title">De Sint-Bavokerk</h3>
-            <p data-i18n="card2Text">De Grote Kerk torent al eeuwen boven de Grote Markt uit, met het beroemde Müller-orgel binnen.</p>
-          </div>
-        </div>
-        <div class="stop-card">
-          <div class="stop-photo"><img src="photos/home-teylers.jpg" alt="Teylers Museum" loading="lazy" style="object-position: center 30%;"></div>
-          <div class="stop-card-body">
-            <span class="stop-index">4</span>
-            <h3>Teylers Museum</h3>
-            <p data-i18n="card3Text">Het oudste museum van Nederland: een tijdscapsule vol fossielen, elektriseermachines en oude tekeningen.</p>
-          </div>
-        </div>
-        <div class="stop-card">
-          <div class="stop-photo"><img src="photos/home-molen.jpg" alt="Molen De Adriaan" loading="lazy" style="object-position: center 35%;"></div>
-          <div class="stop-card-body">
-            <span class="stop-index">6</span>
-            <h3 data-i18n="card4Title">Molen De Adriaan</h3>
-            <p data-i18n="card4Text">Een iconische molen aan het Spaarne, ooit tot de grond toe afgebrand en daarna helemaal herbouwd.</p>
-          </div>
-        </div>
-        <div class="stop-card">
-          <div class="stop-photo"><img src="photos/home-amsterdamsepoort.jpg" alt="Amsterdamse Poort" loading="lazy" style="object-position: center 40%;"></div>
-          <div class="stop-card-body">
-            <span class="stop-index">8</span>
-            <h3 data-i18n="card5Title">Amsterdamse Poort</h3>
-            <p data-i18n="card5Text">De laatste overgebleven stadspoort van Haarlem, ooit één van meer dan twintig.</p>
-          </div>
-        </div>
-        <div class="stop-card">
-          <div class="stop-photo"><img src="photos/home-franshals.jpg" alt="Frans Hals Museum" loading="lazy"></div>
-          <div class="stop-card-body">
-            <span class="stop-index">20</span>
-            <h3>Frans Hals Museum</h3>
-            <p data-i18n="card6Text">Ooit een oudemannenhuis, nu de plek waar het werk van Haarlems beroemdste schilder hangt.</p>
-          </div>
-        </div>
-        <div class="stop-card">
-          <div class="stop-photo"><img src="photos/home-stadhuis.jpg" alt="Stadhuis Haarlem" loading="lazy" style="object-position: center 25%;"></div>
-          <div class="stop-card-body">
-            <span class="stop-index">21</span>
-            <h3 data-i18n="card7Title">Stadhuis Haarlem</h3>
-            <p data-i18n="card7Text">Al eeuwenlang het bestuurlijke hart van de stad, met een gevel vol geschiedenis.</p>
-          </div>
+
+        <button class="highlight-nav prev" id="highlightPrev" data-i18n-aria-label="highlightPrevAria" aria-label="Vorige">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="highlight-nav next" id="highlightNext" data-i18n-aria-label="highlightNextAria" aria-label="Volgende">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+
+        <div class="highlight-dots" id="highlightDots">
+          <button class="highlight-dot" aria-label="1"></button>
+          <button class="highlight-dot" aria-label="2"></button>
+          <button class="highlight-dot" aria-label="3"></button>
+          <button class="highlight-dot" aria-label="4"></button>
+          <button class="highlight-dot" aria-label="5"></button>
         </div>
       </div>
 
-      <p class="stop-grid-note" data-i18n="stopGridNote">En nog 14 andere stops, die ontdek je onderweg.</p>
+      <p class="stop-grid-note" data-i18n="stopGridNote">En nog 16 andere stops, die ontdek je onderweg.</p>
     </div>
   </section>
 
@@ -280,6 +281,102 @@
   heroVideo.play().catch(() => {
     heroVideo.style.display = "none";
   });
+})();
+
+// Hoogtepunten-carousel: één filmpje tegelijk, titel erboven. Speelt
+// automatisch af en schakelt door zodra het filmpje afgelopen is; ook te
+// bedienen met de pijlknoppen, de bolletjes, of door te swipen (touch) of
+// te slepen (muis). De "schuift opzij + fade"-overgang zelf staat in de CSS
+// (.highlight-slide.is-active/.is-prev/.is-next/.is-far in style.css) — hier
+// wordt alleen bepaald welke klasse elke slide krijgt.
+(function () {
+  const carousel = document.getElementById("highlightCarousel");
+  if (!carousel) return;
+  const track = document.getElementById("highlightTrack");
+  const slides = Array.from(track.children);
+  const dotsContainer = document.getElementById("highlightDots");
+  const dots = Array.from(dotsContainer.children);
+  const btnPrev = document.getElementById("highlightPrev");
+  const btnNext = document.getElementById("highlightNext");
+  const count = slides.length;
+  let active = 0;
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function applyPositions() {
+    slides.forEach((slide, i) => {
+      const diff = ((i - active) % count + count) % count;
+      slide.classList.toggle("is-active", diff === 0);
+      slide.classList.toggle("is-prev", diff === count - 1);
+      slide.classList.toggle("is-next", diff === 1);
+      slide.classList.toggle("is-far", diff !== 0 && diff !== 1 && diff !== count - 1);
+    });
+    dots.forEach((dot, i) => dot.classList.toggle("active", i === active));
+  }
+
+  function playActiveVideo() {
+    const activeSlide = slides[active];
+    const video = activeSlide.querySelector("video");
+    slides.forEach((slide) => {
+      if (slide !== activeSlide) {
+        const v = slide.querySelector("video");
+        v.pause();
+        v.currentTime = 0;
+      }
+    });
+    if (!video) return;
+    video.currentTime = 0;
+    video.play().catch(() => {
+      // Autoplay geblokkeerd — de posterframe blijft gewoon staan; de
+      // speler kan nog steeds handmatig door de carousel heen (pijlen/
+      // bolletjes/swipe), alleen het vanzelf-doorschakelen werkt dan niet.
+    });
+  }
+
+  function goTo(index) {
+    active = ((index % count) + count) % count;
+    applyPositions();
+    playActiveVideo();
+  }
+
+  // Elke video schakelt door naar de volgende zodra hij is afgelopen — maar
+  // alleen als die video op dat moment ook echt de actieve slide is (een
+  // "ended" van een inmiddels gepauzeerde/teruggezette video telt niet mee).
+  slides.forEach((slide, i) => {
+    const video = slide.querySelector("video");
+    video.addEventListener("ended", () => {
+      if (i === active) goTo(active + 1);
+    });
+  });
+
+  btnPrev.addEventListener("click", () => goTo(active - 1));
+  btnNext.addEventListener("click", () => goTo(active + 1));
+  dots.forEach((dot, i) => dot.addEventListener("click", () => goTo(i)));
+
+  // Swipen (touch) en slepen (muis) — alleen horizontale beweging telt, en
+  // moet voorbij een kleine drempel komen om niet per ongeluk te wisselen
+  // bij een tikje of verticaal scrollen.
+  let dragStartX = null;
+  function onDragStart(x) { dragStartX = x; }
+  function onDragEnd(x) {
+    if (dragStartX === null) return;
+    const delta = x - dragStartX;
+    dragStartX = null;
+    const threshold = 40;
+    if (delta > threshold) goTo(active - 1);
+    else if (delta < -threshold) goTo(active + 1);
+  }
+  track.addEventListener("touchstart", (e) => onDragStart(e.touches[0].clientX), { passive: true });
+  track.addEventListener("touchend", (e) => onDragEnd(e.changedTouches[0].clientX));
+  track.addEventListener("mousedown", (e) => { e.preventDefault(); onDragStart(e.clientX); });
+  window.addEventListener("mouseup", (e) => onDragEnd(e.clientX));
+
+  if (prefersReducedMotion) {
+    // Geen auto-advance/autoplay opdringen aan wie bewegingsarm ingesteld
+    // heeft — de carousel blijft wel gewoon bedienbaar met de knoppen.
+    applyPositions();
+  } else {
+    goTo(0);
+  }
 })();
 
 if ("serviceWorker" in navigator) {

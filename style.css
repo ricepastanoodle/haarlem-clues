@@ -320,71 +320,120 @@ h1, h2, h3, .logo {
 /* Hoogtepunten */
 .stops { background: var(--cream-dark); }
 
-.stop-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-}
-
-.stop-card {
-  background: var(--cream);
-  border-radius: 10px;
-  overflow: hidden;
+/* Hoogtepunten-carousel: één filmpje tegelijk, met titel erboven. Speelt
+   automatisch af en schakelt door naar het volgende zodra het filmpje
+   afgelopen is (zie het script onderaan index.html); ook te bedienen met de
+   pijlknoppen/bolletjes hieronder, of door te swipen op touch-apparaten. */
+.highlight-carousel {
   position: relative;
-  box-shadow: 0 2px 10px rgba(43, 36, 28, 0.08);
-  transition: transform 0.2s, box-shadow 0.2s;
+  max-width: 640px;
+  margin: 0 auto;
 }
 
-.stop-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 28px rgba(122, 58, 31, 0.16);
+.highlight-track {
+  position: relative;
+  /* 9:16-achtige verhouding (iets breder, voor wat lucht boven/onder de
+     video) zodat de carousel op elk schermformaat een voorspelbare hoogte
+     heeft i.p.v. mee te springen met de losse videoformaten. */
+  aspect-ratio: 3 / 4;
+  touch-action: pan-y;
 }
 
-.stop-photo {
-  width: 100%;
-  height: 190px;
+.highlight-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateX(100%);
+  transition: transform 0.6s ease, opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.highlight-slide.is-active {
+  opacity: 1;
+  transform: translateX(0);
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.highlight-slide.is-prev { opacity: 0; transform: translateX(-100%); z-index: 1; }
+.highlight-slide.is-next { opacity: 0; transform: translateX(100%); z-index: 1; }
+.highlight-slide.is-far { opacity: 0; transform: translateX(100%); transition: none; z-index: 0; }
+
+.highlight-title {
+  text-align: center;
+  font-size: 1.3rem;
+  margin: 0 0 14px;
+  color: var(--ink);
+}
+
+.highlight-video-wrap {
+  flex: 1;
+  border-radius: 14px;
+  overflow: hidden;
   background: var(--ink);
+  box-shadow: 0 8px 24px rgba(43, 36, 28, 0.18);
 }
 
-.stop-photo img {
+.highlight-video {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.stop-card-body {
-  padding: 24px 24px 28px;
-  position: relative;
-}
-
-.stop-index {
-  display: inline-flex;
+.highlight-nav {
+  position: absolute;
+  top: calc(50% - 11px); /* iets omhoog t.o.v. het midden van de hele kaart,
+    om de titel erboven mee te compenseren — optisch het midden van de video */
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 4px 14px rgba(43, 36, 28, 0.2);
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  background: var(--brick);
-  color: var(--cream);
+  cursor: pointer;
+  z-index: 3;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.highlight-nav svg { width: 20px; height: 20px; }
+.highlight-nav:hover { background: var(--gold); transform: scale(1.06); }
+.highlight-nav.prev { left: -22px; }
+.highlight-nav.next { right: -22px; }
+
+.highlight-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.highlight-dot {
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  font-family: 'Instrument Serif', serif;
-  font-weight: 700;
-  font-size: 0.95rem;
-  position: absolute;
-  top: -18px;
-  left: 24px;
-  border: 3px solid var(--cream);
-  box-shadow: 0 3px 8px rgba(43, 36, 28, 0.25);
+  border: none;
+  background: var(--ink-soft);
+  opacity: 0.35;
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 0.2s, transform 0.2s;
 }
 
-.stop-card-body h3 {
-  font-size: 1.15rem;
-  margin: 12px 0 8px;
+.highlight-dot.active {
+  opacity: 1;
+  background: var(--brick);
+  transform: scale(1.2);
 }
 
-.stop-card-body p {
-  color: var(--ink-soft);
-  font-size: 0.92rem;
+@media (prefers-reduced-motion: reduce) {
+  .highlight-slide { transition: none; }
 }
 
 .stop-grid-note {
@@ -600,7 +649,6 @@ h1, h2, h3, .logo {
 /* Responsive */
 @media (max-width: 900px) {
   .steps { grid-template-columns: repeat(2, 1fr); gap: 40px 24px; }
-  .stop-grid { grid-template-columns: repeat(2, 1fr); }
   .points-container { grid-template-columns: 1fr; gap: 40px; }
   .points-text .eyebrow, .points-text h2, .points-text p { text-align: center; }
 }
@@ -610,6 +658,9 @@ h1, h2, h3, .logo {
   .nav-links li:not(.nav-lang-item) { display: none; }
   .hero-content h1 { font-size: 2.2rem; }
   .steps { grid-template-columns: 1fr; }
-  .stop-grid { grid-template-columns: 1fr; }
   .section { padding: 64px 0; }
+  /* Op smalle schermen is er geen ruimte om de pijlknoppen buiten de kaart
+     te laten uitsteken — dan maar er overheen, aan de randen. */
+  .highlight-nav.prev { left: 8px; }
+  .highlight-nav.next { right: 8px; }
 }
