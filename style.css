@@ -9,11 +9,45 @@
   --ink: #241a15;     /* Inkt — tekst, donkere vlakken */
   --ink-soft: #4e3f33;
   --gold: #d1a349;    /* Goud — sluitsteen, gevonden clues, op donker */
+  --gold-hover: #e5b95f; /* Lichtere tint van goud, voor hover op goud-achtergrond */
   /* Enige semantische (niet-merk) kleur in het systeem: puntenwinst in het
      "Voorbeeld"-kaartje. Puur brick/brick-dark zou winst en verlies niet
      genoeg laten verschillen, en goud oogt juist op donkere vlakken goed maar
      haalt op het crème-donker kaartje geen leesbaar contrast. */
   --points-gain: #3d6b3d;
+
+  /* Gedempte crème-tinten voor secundaire/tertiaire tekst op donkere vlakken
+     (hero, installatiebanner, footer) — drie stappen, van meest naar minst
+     nadrukkelijk. Vervangt wat voorheen zes losse, ongedocumenteerde tinten
+     waren die feitelijk allemaal dezelfde rol vervulden. */
+  --cream-muted: #e8d4b8;
+  --cream-faint: #d8c7ac;
+  --cream-dim: #8a6a4e;
+
+  /* Scheidingslijntje op een kaart die zelf al --cream-dark als achtergrond
+     heeft — --cream-dark zelf zou daar onzichtbaar zijn. */
+  --divider-warm: #e2d3ba;
+
+  /* Witte rand/halo — voor zwevende knoppen en genummerde kaart-pins die
+     contrasteren tegen een onvoorspelbare achtergrond (de kaart zelf, of een
+     video). Puur een utility-kleur, hoort niet bij het merkpalet. */
+  --white-border: #ffffff;
+
+  /* Kaart-legenda: vaste rollen op de routekaart, los van het merkpalet,
+     zodat start/eind/vergrendeld altijd hetzelfde (en herkenbare) uiterlijk
+     houden ongeacht welke stop-kleur (goud/brick) er verder van toepassing is. */
+  --marker-start: #2f7d4f;
+  --marker-finish: #8c1d1d;
+  --marker-locked: #9a9284;
+}
+
+/* Thema-brede focusring: twee ringen (crème + inkt) i.p.v. één kleur, zodat
+   er altijd minstens één van de twee voldoende contrast heeft — ongeacht of
+   de focus op een crème, inkt, goud of baksteen achtergrond valt. */
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--cream), 0 0 0 4px var(--ink);
+  border-radius: 4px;
 }
 
 body {
@@ -68,7 +102,7 @@ h1, h2, h3, .logo {
 
 .logo-tagline {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.62rem;
+  font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -105,6 +139,9 @@ h1, h2, h3, .logo {
   border: 1px solid rgba(250, 243, 232, 0.4);
   color: var(--cream);
   padding: 7px 14px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
   border-radius: 4px;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.85rem;
@@ -148,7 +185,7 @@ h1, h2, h3, .logo {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(160deg, rgba(58, 26, 15, 0.82) 0%, rgba(122, 58, 31, 0.72) 55%, rgba(58, 26, 15, 0.85) 100%);
+  background: linear-gradient(160deg, rgba(36, 26, 21, 0.82) 0%, rgba(122, 58, 31, 0.72) 55%, rgba(36, 26, 21, 0.85) 100%);
 }
 
 .navbar, .hero-content {
@@ -202,7 +239,7 @@ h1, h2, h3, .logo {
 .hero-start-end {
   font-size: 0.85rem;
   max-width: 560px;
-  color: #c9b093;
+  color: var(--cream-faint);
   letter-spacing: 0.01em;
   margin-bottom: 36px;
 }
@@ -221,7 +258,7 @@ h1, h2, h3, .logo {
 }
 
 .btn-primary:hover {
-  background: #e5b95f;
+  background: var(--gold-hover);
   transform: translateY(-2px);
 }
 
@@ -237,7 +274,7 @@ h1, h2, h3, .logo {
   gap: 12px;
   margin-top: 28px;
   font-size: 0.85rem;
-  color: #e8d4b8;
+  color: var(--cream-muted);
   letter-spacing: 0.02em;
 }
 
@@ -247,7 +284,7 @@ h1, h2, h3, .logo {
 }
 
 .hero-meta-divider {
-  color: #8a6a4e;
+  color: var(--cream-dim);
 }
 
 /* Sections */
@@ -424,6 +461,7 @@ h1, h2, h3, .logo {
 }
 
 .highlight-dot {
+  position: relative;
   width: 10px;
   height: 10px;
   border-radius: 50%;
@@ -433,6 +471,15 @@ h1, h2, h3, .logo {
   cursor: pointer;
   padding: 0;
   transition: opacity 0.2s, transform 0.2s;
+}
+
+/* Onzichtbare, grotere tikzone rond het zichtbare bolletje — de stip zelf
+   blijft klein (dat is het punt), maar de echte tikzone haalt zo alsnog de
+   aanbevolen 44x44px. */
+.highlight-dot::before {
+  content: "";
+  position: absolute;
+  inset: -17px;
 }
 
 .highlight-dot.active {
@@ -497,7 +544,7 @@ h1, h2, h3, .logo {
   justify-content: space-between;
   align-items: center;
   padding: 14px 0;
-  border-bottom: 1px solid #e2d3ba;
+  border-bottom: 1px solid var(--divider-warm);
   font-size: 0.98rem;
 }
 
@@ -560,12 +607,12 @@ h1, h2, h3, .logo {
 .photo-credits {
   margin-top: 10px;
   font-size: 0.75rem;
-  color: #a89577;
+  color: var(--cream-faint);
   line-height: 1.7;
 }
 
 .photo-credits a {
-  color: #a89577;
+  color: var(--cream-faint);
 }
 
 /* Installatiebanner (PWA) */
@@ -577,12 +624,12 @@ h1, h2, h3, .logo {
   z-index: 200;
   background: var(--ink);
   color: var(--cream);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 16px 18px;
   display: flex;
   align-items: center;
   gap: 16px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 12px 32px rgba(43, 36, 28, 0.28);
   max-width: 560px;
   margin: 0 auto;
   animation: install-banner-in 0.35s ease;
@@ -609,7 +656,7 @@ h1, h2, h3, .logo {
 
 .install-banner-text span {
   font-size: 0.82rem;
-  color: #d8c7ac;
+  color: var(--cream-faint);
 }
 
 .install-banner-actions {
@@ -627,11 +674,15 @@ h1, h2, h3, .logo {
 .install-dismiss {
   background: transparent;
   border: none;
-  color: #b8a689;
+  color: var(--cream-faint);
   font-size: 1.1rem;
   cursor: pointer;
-  padding: 4px;
-  line-height: 1;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .install-dismiss:hover { color: var(--cream); }

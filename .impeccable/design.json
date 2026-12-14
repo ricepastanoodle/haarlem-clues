@@ -8,15 +8,25 @@
       "paper-cream": { "role": "neutral", "displayName": "Papier Crème / Paper Cream", "canonical": "#f6f1e8", "tonalRamp": ["#241a15", "#4e3f33", "#786151", "#a3886f", "#cdb59a", "#e6d9c6", "#f6f1e8", "#fbf8f3"] },
       "old-ink": { "role": "neutral", "displayName": "Inkt / Old Ink", "canonical": "#241a15", "tonalRamp": ["#140d0a", "#241a15", "#3a2b22", "#4e3f33", "#6b5a4b", "#8f7d6c", "#b8a695", "#e0d4c6"] },
       "gilded-gold": { "role": "secondary", "displayName": "Verguld Goud / Gilded Gold", "canonical": "#d1a349", "tonalRamp": ["#4a3613", "#6e511c", "#916a27", "#b4863a", "#d1a349", "#deba70", "#ebd19c", "#f5e7cc"] },
-      "points-gain": { "role": "semantic", "displayName": "Puntenwinst / Points Gain", "canonical": "#3d6b3d", "tonalRamp": ["#0e170e", "#1c2e1c", "#2a452a", "#3d6b3d", "#5a9a5a", "#80b880", "#aed4ae", "#dcecdc"] }
+      "points-gain": { "role": "semantic", "displayName": "Puntenwinst / Points Gain", "canonical": "#3d6b3d", "tonalRamp": ["#0e170e", "#1c2e1c", "#2a452a", "#3d6b3d", "#5a9a5a", "#80b880", "#aed4ae", "#dcecdc"] },
+      "gold-hover": { "role": "secondary", "displayName": "Gouden Hover / Gold Hover", "canonical": "#e5b95f", "tonalRamp": [] },
+      "cream-muted": { "role": "neutral", "displayName": "Crème Gedempt / Cream Muted", "canonical": "#e8d4b8", "tonalRamp": [] },
+      "cream-faint": { "role": "neutral", "displayName": "Crème Vaag / Cream Faint", "canonical": "#d8c7ac", "tonalRamp": [] },
+      "cream-dim": { "role": "neutral", "displayName": "Crème Dim / Cream Dim", "canonical": "#8a6a4e", "tonalRamp": [] },
+      "divider-warm": { "role": "neutral", "displayName": "Scheidingslijn Warm / Divider Warm", "canonical": "#e2d3ba", "tonalRamp": [] },
+      "white-border": { "role": "neutral", "displayName": "Witte Rand / White Border", "canonical": "#ffffff", "tonalRamp": [] },
+      "marker-start": { "role": "semantic", "displayName": "Marker Start", "canonical": "#2f7d4f", "tonalRamp": [] },
+      "marker-finish": { "role": "semantic", "displayName": "Marker Finish", "canonical": "#8c1d1d", "tonalRamp": [] },
+      "marker-locked": { "role": "semantic", "displayName": "Marker Locked", "canonical": "#9a9284", "tonalRamp": [] }
     },
     "typographyMeta": {
       "display": { "displayName": "Display Serif", "purpose": "Hero H1, section H2s, card titles, points numerals — single moments of emphasis only, never running text." },
       "label": { "displayName": "Label Mono", "purpose": "Uppercase, letter-spaced small print: eyebrows, nav links, hint labels, step labels." }
     },
     "shadows": [
-      { "name": "resting-card-lift", "value": "0 20px 50px rgba(43, 36, 28, 0.12)", "purpose": "Soft separation under the main tour card and the points-visual card." },
-      { "name": "floating-chrome", "value": "0 3px 10px rgba(43, 36, 28, 0.3)", "purpose": "Fixed/floating small elements: points badge, enable-location button, nav arrows." },
+      { "name": "resting-card-lift", "value": "0 8-20px 24-50px rgba(43, 36, 28, 0.1-0.18)", "purpose": "Soft separation under the main tour card, the points-visual card, and the highlight-carousel video frame." },
+      { "name": "floating-chrome", "value": "0 2-4px 6-14px rgba(43, 36, 28, 0.15-0.45)", "purpose": "Fixed/floating small elements: points badge, enable-location button, nav arrows, numbered stop-pins." },
+      { "name": "emphasis-fill", "value": "rgba(43, 36, 28, 0.4-0.75)", "purpose": "Solid/translucent fill (not a drop shadow) for small onboarding-demo elements, e.g. the 'finger' cursor." },
       { "name": "modal-overlay", "value": "0 20px 60px rgba(0, 0, 0, 0.5)", "purpose": "Full-screen overlays, the one place true black is used instead of warm brown." }
     ],
     "breakpoints": [
@@ -31,7 +41,7 @@
       "refersTo": "button-primary",
       "description": "Gold-filled CTA button — hero 'Begin je tour', CTA section, install actions.",
       "html": "<button class=\"ds-btn-primary\">Begin je tour</button>",
-      "css": ".ds-btn-primary { display: inline-block; background: var(--gold); color: var(--ink); padding: 16px 36px; border-radius: 4px; border: none; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 1rem; letter-spacing: 0.02em; cursor: pointer; transition: transform 0.2s, background 0.2s; } .ds-btn-primary:hover { background: #e5b95f; transform: translateY(-2px); } .ds-btn-primary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }"
+      "css": ".ds-btn-primary { display: inline-block; background: var(--gold); color: var(--ink); padding: 16px 36px; border-radius: 4px; border: none; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 1rem; letter-spacing: 0.02em; cursor: pointer; transition: transform 0.2s, background 0.2s; } .ds-btn-primary:hover { background: var(--gold-hover); transform: translateY(-2px); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cream), 0 0 0 4px var(--ink); }"
     },
     {
       "name": "Secondary Button",
@@ -39,7 +49,7 @@
       "refersTo": "button-secondary",
       "description": "Outlined low-emphasis action — used in info/review screens alongside a primary action.",
       "html": "<button class=\"ds-btn-secondary\">Terug</button>",
-      "css": ".ds-btn-secondary { background: transparent; border: 1px solid var(--ink-soft); color: var(--ink-soft); padding: 14px 28px; border-radius: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 0.95rem; cursor: pointer; transition: background 0.2s, color 0.2s; } .ds-btn-secondary:hover { background: var(--ink-soft); color: var(--cream); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--brick); outline-offset: 2px; }"
+      "css": ".ds-btn-secondary { background: transparent; border: 1px solid var(--ink-soft); color: var(--ink-soft); padding: 14px 28px; border-radius: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 0.95rem; cursor: pointer; transition: background 0.2s, color 0.2s; } .ds-btn-secondary:hover { background: var(--ink-soft); color: var(--cream); } .ds-btn-secondary:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cream), 0 0 0 4px var(--ink); }"
     },
     {
       "name": "Hint Box",
@@ -47,7 +57,7 @@
       "refersTo": "hint-box",
       "description": "Dashed-border 'handwritten clue' card — the system's signature content pattern for poetic hints.",
       "html": "<div class=\"ds-hint-box\"><span class=\"ds-hint-label\">Hint</span><p class=\"ds-hint-text\">Waar ooit de geur van gesmolten lood over het plein hing, staat nu een man van brons te wachten.</p><p class=\"ds-hint-tip\">Tip: kijk omhoog, niet omlaag.</p></div>",
-      "css": ".ds-hint-box { background: var(--cream-dark); border: 1px dashed var(--gold); border-radius: 8px; padding: 16px 18px; text-align: left; } .ds-hint-label { display: block; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.75rem; color: var(--brick); font-weight: 500; margin-bottom: 6px; font-family: 'IBM Plex Mono', monospace; } .ds-hint-text { font-family: 'Instrument Serif', serif; font-size: 1.05rem; font-style: italic; color: var(--ink); line-height: 1.4; margin: 0; } .ds-hint-tip { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; color: var(--ink-soft); margin: 10px 0 0; }"
+      "css": ".ds-hint-box { background: var(--cream-dark); border: 1px dashed var(--gold); border-radius: 8px; padding: 16px 18px; text-align: left; } .ds-hint-label { display: block; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.75rem; color: var(--brick-dark); font-weight: 500; margin-bottom: 6px; font-family: 'IBM Plex Mono', monospace; } .ds-hint-text { font-family: 'Instrument Serif', serif; font-size: 1.05rem; font-style: italic; color: var(--ink); line-height: 1.4; margin: 0; } .ds-hint-tip { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; color: var(--ink-soft); margin: 10px 0 0; }"
     },
     {
       "name": "Route Option Card",
@@ -55,7 +65,7 @@
       "refersTo": "route-option",
       "description": "Solid gold-bordered selectable card used for the short-vs-full route choice.",
       "html": "<button class=\"ds-route-option\"><span class=\"ds-route-title\">De korte route</span><span class=\"ds-route-desc\">9 stops, ± 1 uur</span><span class=\"ds-route-meta\">Start en eind op de Grote Markt</span></button>",
-      "css": ".ds-route-option { display: block; width: 100%; background: var(--cream-dark); border: 2px solid var(--gold); border-radius: 10px; padding: 20px 22px; text-align: left; cursor: pointer; font-family: inherit; color: inherit; transition: background 0.15s, transform 0.15s; } .ds-route-option:hover { background: #f0e0d0; transform: translateY(-1px); } .ds-route-title { display: block; font-family: 'Instrument Serif', serif; font-size: 1.3rem; color: var(--brick); margin-bottom: 4px; } .ds-route-desc { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; color: var(--ink-soft); } .ds-route-meta { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: var(--brick); margin-top: 8px; }"
+      "css": ".ds-route-option { display: block; width: 100%; background: var(--cream-dark); border: 2px solid var(--gold); border-radius: 12px; padding: 20px 22px; text-align: left; cursor: pointer; font-family: inherit; color: inherit; transition: background 0.15s, transform 0.15s; } .ds-route-option:hover { background: #f0e0d0; transform: translateY(-1px); } .ds-route-title { display: block; font-family: 'Instrument Serif', serif; font-size: 1.3rem; color: var(--brick-dark); margin-bottom: 4px; } .ds-route-desc { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; color: var(--ink-soft); } .ds-route-meta { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: var(--brick-dark); margin-top: 8px; }"
     },
     {
       "name": "Primary Card",
@@ -101,13 +111,16 @@
       "Do keep gold reserved for active/earned/interactive states — don't let it become a default decoration.",
       "Do use the dashed-gold-border hint-box treatment for any \"found clue\" or handwritten-feeling content; use solid gold borders for structural chrome instead.",
       "Do keep shadows warm-brown-tinted and reserved for genuinely floating/fixed elements.",
-      "Do pair Instrument Serif only with single moments of emphasis and keep IBM Plex Mono for all running copy and UI chrome."
+      "Do pair Instrument Serif only with single moments of emphasis and keep IBM Plex Mono for all running copy and UI chrome.",
+      "Do use the system-wide two-ring :focus-visible style (cream + ink) for every focusable element.",
+      "Do give every interactive control a real >=44x44px tap target, using invisible hit-slop for small visual elements like dots."
     ],
     "donts": [
       "Don't introduce cool/neutral-gray shadows or cold blues/grays anywhere in the system.",
       "Don't add shadows to cards or buttons at rest; depth is earned by floating, not by default.",
       "Don't use Instrument Serif for body paragraphs, navigation, or buttons.",
-      "Don't sharpen corners below the established radius scale (4/8/12/14px) or introduce a boxy, hard-edged component."
+      "Don't sharpen corners below the established radius scale (4/8/12/14px) or introduce a boxy, hard-edged component.",
+      "Don't add a new one-off muted-cream shade for a new 'secondary text on dark' need — pick the closest existing step instead."
     ]
   }
 }

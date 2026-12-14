@@ -10,8 +10,8 @@
 <link rel="manifest" href="manifest.json">
 <!-- Analytics (Umami — privacyvriendelijk, geen cookiebanner nodig) -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="fadc39ba-d7ef-467a-b2f1-259b749d3144"></script>
-<link rel="stylesheet" href="style.css?v=12">
-<link rel="stylesheet" href="tour.css?v=53">
+<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="tour.css?v=54">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <!-- CLIP-model (via transformers.js) wordt dynamisch geladen in tour.js zodra de eerste foto wordt geanalyseerd. -->
@@ -238,7 +238,7 @@
 
       <div class="quiz-zone hidden" id="quizZone">
         <p class="quiz-question" id="quizQuestion">Vraag</p>
-        <input type="text" id="quizInput" class="quiz-input" data-i18n-placeholder="quizInputPlaceholder" placeholder="Jouw antwoord">
+        <input type="text" id="quizInput" class="quiz-input" data-i18n-placeholder="quizInputPlaceholder" data-i18n-aria-label="quizInputPlaceholder" placeholder="Jouw antwoord">
         <button class="btn-primary" id="btnCheckAnswer" data-i18n="btnCheckAnswer">Controleer antwoord</button>
         <p class="photo-status hidden" id="quizStatus"></p>
       </div>
@@ -346,7 +346,7 @@
       <p class="photo-status hidden" id="shareStatus"></p>
 
       <div class="leaderboard-submit" id="leaderboardSubmit">
-        <input type="text" id="leaderboardName" data-i18n-placeholder="leaderboardNamePlaceholder" placeholder="Jouw naam" maxlength="30">
+        <input type="text" id="leaderboardName" data-i18n-placeholder="leaderboardNamePlaceholder" data-i18n-aria-label="leaderboardNamePlaceholder" placeholder="Jouw naam" maxlength="30">
         <button class="btn-primary" id="btnSubmitScore" data-i18n="btnSubmitScore">Zet op het scorebord</button>
       </div>
       <p class="photo-status hidden" id="leaderboardSubmitStatus"></p>

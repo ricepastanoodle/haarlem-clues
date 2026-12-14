@@ -35,6 +35,132 @@
         ],
         "createdAt": "2026-12-06T22:25:05.599Z",
         "reason": "the .tour-kicker label functions as step/context wayfinding across the multi-screen tour flow (e.g. 'Stop 1 van 7', 'Route', 'Antwoord') — i.e. exactly the rule's own suggested breadcrumb alternative, not decorative hero chrome; kept consistent across all tour.html screens rather than removed piecemeal"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(43, 36, 28, 0.18)",
+        "createdAt": "2026-12-14T17:30:29.728Z",
+        "reason": "matches the documented warm-brown shadow family (DESIGN.md Elevation > Shadow Vocabulary) — this rule only scans the frontmatter colors map, which can't hold shadow tokens per the DESIGN.md spec; the sidecar's shadows[] already documents this value"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(43, 36, 28, 0.2)",
+        "createdAt": "2026-12-14T17:30:29.751Z",
+        "reason": "matches the documented warm-brown shadow family (DESIGN.md Elevation > Shadow Vocabulary, 'Floating chrome' range) — this rule only scans the frontmatter colors map, which can't hold shadow tokens per the DESIGN.md spec; the sidecar's shadows[] already documents this value"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-14T17:32:14.193Z",
+        "reason": "the .eyebrow label doubles as the in-page anchor name matching its nav link (e.g. #stops <-> 'Hoogtepunten') -- documented in DESIGN.md as the Eyebrow/Section Kicker component; same breadcrumb justification already applied to tour.html's .tour-kicker"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-14T17:32:14.213Z",
+        "reason": "the hero eyebrow is part of the committed 'De Verweerde Gevelsteen' visual identity (DESIGN.md), carried through the /impeccable document pass, not generic unreviewed AI output"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(43, 36, 28, 0.1)",
+        "createdAt": "2026-12-14T17:40:51.607Z",
+        "reason": "matches the documented warm-brown shadow/fill family (DESIGN.md Elevation > Shadow Vocabulary) — the rule only scans the frontmatter colors map, which can't hold shadow tokens per the DESIGN.md spec"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(43, 36, 28, 0.12)",
+        "createdAt": "2026-12-14T17:40:51.627Z",
+        "reason": "matches the documented warm-brown shadow/fill family (DESIGN.md Elevation > Shadow Vocabulary) — the rule only scans the frontmatter colors map, which can't hold shadow tokens per the DESIGN.md spec"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(43, 36, 28, 0.15)",
+        "createdAt": "2026-12-14T17:40:51.647Z",
+        "reason": "matches the documented warm-brown shadow/fill family (DESIGN.md Elevation > Shadow Vocabulary) — the rule only scans the frontmatter colors map, which can't hold shadow tokens per the DESIGN.md spec"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(43, 36, 28, 0.25)",
+        "createdAt": "2026-12-14T17:40:51.667Z",
+        "reason": "matches the documented warm-brown shadow/fill family (DESIGN.md Elevation > Shadow Vocabulary) — the rule only scans the frontmatter colors map, which can't hold shadow tokens per the DESIGN.md spec"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(43, 36, 28, 0.28)",
+        "createdAt": "2026-12-14T17:40:51.687Z",
+        "reason": "matches the documented warm-brown shadow/fill family (DESIGN.md Elevation > Shadow Vocabulary) — the rule only scans the frontmatter colors map, which can't hold shadow tokens per the DESIGN.md spec"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(43, 36, 28, 0.3)",
+        "createdAt": "2026-12-14T17:40:51.707Z",
+        "reason": "matches the documented warm-brown shadow/fill family (DESIGN.md Elevation > Shadow Vocabulary) — the rule only scans the frontmatter colors map, which can't hold shadow tokens per the DESIGN.md spec"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(43, 36, 28, 0.35)",
+        "createdAt": "2026-12-14T17:40:51.727Z",
+        "reason": "matches the documented warm-brown shadow/fill family (DESIGN.md Elevation > Shadow Vocabulary) — the rule only scans the frontmatter colors map, which can't hold shadow tokens per the DESIGN.md spec"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(43, 36, 28, 0.4)",
+        "createdAt": "2026-12-14T17:40:51.747Z",
+        "reason": "matches the documented warm-brown shadow/fill family (DESIGN.md Elevation > Shadow Vocabulary) — the rule only scans the frontmatter colors map, which can't hold shadow tokens per the DESIGN.md spec"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(43, 36, 28, 0.45)",
+        "createdAt": "2026-12-14T17:40:51.767Z",
+        "reason": "matches the documented warm-brown shadow/fill family (DESIGN.md Elevation > Shadow Vocabulary) — the rule only scans the frontmatter colors map, which can't hold shadow tokens per the DESIGN.md spec"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(43, 36, 28, 0.75)",
+        "createdAt": "2026-12-14T17:40:51.789Z",
+        "reason": "matches the documented warm-brown shadow/fill family (DESIGN.md Elevation > Shadow Vocabulary) — the rule only scans the frontmatter colors map, which can't hold shadow tokens per the DESIGN.md spec"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#4285f4",
+        "files": [
+          "tour.css"
+        ],
+        "createdAt": "2026-12-14T17:40:58.900Z",
+        "reason": "Google Maps' own blue for the live GPS marker — documented in DESIGN.md as a deliberate, sanctioned exception to the brand palette for universal map-convention recognizability"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(66, 133, 244, 0.35)",
+        "files": [
+          "tour.css"
+        ],
+        "createdAt": "2026-12-14T17:40:58.920Z",
+        "reason": "the GPS marker's pulse/heading-cone halo, same sanctioned Google-Maps-blue exception"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "rgba(0, 0, 0, 0.4)",
+        "files": [
+          "tour.css"
+        ],
+        "createdAt": "2026-12-14T17:40:58.941Z",
+        "reason": "the GPS marker's own shadow — bundled with the sanctioned Google-Maps-blue exception (Google's own marker uses a similar neutral-black shadow), not part of the brand's warm-shadow family"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-14T17:41:13.077Z",
+        "reason": "the cream/paper background is the deliberate, documented North Star of DESIGN.md ('De Verweerde Gevelsteen' — an old travelogue/gable-stone aesthetic), chosen through a qualitative interview, not a reflexive default; the whole system (typography, borders, shadows) is built around it"
       }
     ]
   }

@@ -294,7 +294,7 @@ body.has-floating-nav .tour-main {
 }
 
 .photo-upload.done {
-  background: #4c7a4c;
+  background: var(--points-gain);
 }
 
 .photo-preview {
@@ -321,7 +321,7 @@ body.has-floating-nav .tour-main {
 }
 
 .photo-status.analyzing { color: var(--ink-soft); }
-.photo-status.matched { color: #3d6b3d; }
+.photo-status.matched { color: var(--points-gain); }
 .photo-status.mismatch { color: var(--brick); }
 
 .btn-text {
@@ -352,9 +352,9 @@ body.has-floating-nav .tour-main {
   max-width: calc(100% - 20px);
   padding: 8px 14px;
   border-radius: 999px;
-  border: 2px solid #fff;
+  border: 2px solid var(--white-border);
   background: var(--brick);
-  color: #fff;
+  color: var(--white-border);
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.72rem;
   font-weight: 600;
@@ -462,7 +462,7 @@ body.has-floating-nav .tour-main {
   width: 38px;
   height: 38px;
   border-radius: 6px;
-  border: 2px solid #fff;
+  border: 2px solid var(--white-border);
   background: var(--gold);
   color: var(--ink);
   font-size: 1.2rem;
@@ -495,7 +495,7 @@ body.has-floating-nav .tour-main {
   width: 38px;
   height: 38px;
   border-radius: 6px;
-  border: 2px solid #fff;
+  border: 2px solid var(--white-border);
   background: var(--cream);
   color: var(--ink);
   cursor: pointer;
@@ -529,9 +529,9 @@ body.has-floating-nav .tour-main {
   max-width: calc(100% - 20px);
   padding: 8px 14px;
   border-radius: 999px;
-  border: 2px solid #fff;
+  border: 2px solid var(--white-border);
   background: var(--brick);
-  color: #fff;
+  color: var(--white-border);
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.72rem;
   font-weight: 600;
@@ -596,7 +596,7 @@ body.has-floating-nav .tour-main {
   color: var(--ink);
   font-size: 1.2rem;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 4px 14px rgba(43, 36, 28, 0.35);
   transition: background 0.2s;
 }
 
@@ -726,12 +726,12 @@ body.has-floating-nav .tour-main {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  color: #fff;
+  color: var(--white-border);
   font-weight: 700;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.85rem;
-  border: 2px solid #fff;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+  border: 2px solid var(--white-border);
+  box-shadow: 0 2px 6px rgba(43, 36, 28, 0.35);
 }
 
 .stop-marker.unlocked {
@@ -741,7 +741,7 @@ body.has-floating-nav .tour-main {
 /* Start- en eindpunt krijgen een eigen, herkenbare kleur/icoon — los van de
    gewone (genummerde) stop-pins, ook als ze toevallig "current"/"unlocked" zijn. */
 .stop-marker.start {
-  background: #2f7d4f;
+  background: var(--marker-start);
 }
 
 /* Antwoord-onthulscherm */
@@ -788,14 +788,14 @@ body.has-floating-nav .tour-main {
 }
 
 .stop-marker.locked {
-  background: #9a9284;
+  background: var(--marker-locked);
 }
 
 /* Eindpunt (laatste stop van de actieve route) krijgt een vlagicoon i.p.v. een
    nummer, ongeacht of hij nog "current" of al "unlocked" is — daarom pas hier
    gedefinieerd, ná .current/.locked, zodat deze regel wint. */
 .stop-marker.finish {
-  background: #8c1d1d;
+  background: var(--marker-finish);
   font-size: 1.05rem;
 }
 
@@ -1033,6 +1033,9 @@ body.has-floating-nav .tour-main {
   color: var(--ink-soft);
   border-radius: 999px;
   padding: 6px 16px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
 }
@@ -1232,7 +1235,7 @@ a.btn-secondary {
 }
 
 .mini-quiz-input.focused {
-  box-shadow: 0 0 0 3px rgba(155, 74, 46, 0.2);
+  box-shadow: 0 0 0 3px rgba(160, 82, 45, 0.2);
   border-color: var(--brick);
 }
 
@@ -1331,7 +1334,7 @@ a.btn-secondary {
 
 .mini-status.hidden { display: none; }
 .mini-status.analyzing { color: var(--ink-soft); }
-.mini-status.matched { color: #3d6b3d; }
+.mini-status.matched { color: var(--points-gain); }
 
 /* Foto-variant — cameraperspectief dat over een mini-scene "zoemt" op zoek
    naar de bank, vergrendelt (reticle), de foto neemt (flits) en dan terug-
@@ -1413,7 +1416,7 @@ a.btn-secondary {
 .mini-viewfinder-flash {
   position: absolute;
   inset: 0;
-  background: #fff;
+  background: var(--white-border);
   opacity: 0;
   pointer-events: none;
   z-index: 4;
@@ -1510,6 +1513,7 @@ a.btn-secondary {
 }
 
 .instructions-dot {
+  position: relative;
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -1517,6 +1521,14 @@ a.btn-secondary {
   border: 1px solid var(--ink-soft);
   cursor: pointer;
   transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+/* Zelfde onzichtbare tikzone-truc als .highlight-dot: de stip blijft klein,
+   de echte tikzone haalt 44x44px. */
+.instructions-dot::before {
+  content: "";
+  position: absolute;
+  inset: -18px;
 }
 
 .instructions-dot.active {
@@ -1689,7 +1701,7 @@ body.floating-nav-flow .floating-nav {
   height: 16px;
   border-radius: 50%;
   background: #4285f4;
-  border: 3px solid #fff;
+  border: 3px solid var(--white-border);
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
 }
 
@@ -1711,6 +1723,16 @@ body.floating-nav-flow .floating-nav {
   }
   100% {
     transform: scale(3);
+    opacity: 0;
+  }
+}
+
+/* De stip zelf (.user-location-dot) blijft gewoon staan — dat IS de echte
+   locatie-informatie. Alleen de pulserende halo eromheen is pure nadruk en
+   speelt hier dus niet af. */
+@media (prefers-reduced-motion: reduce) {
+  .user-location-pulse {
+    animation: none;
     opacity: 0;
   }
 }
